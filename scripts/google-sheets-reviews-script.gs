@@ -1,11 +1,13 @@
 /**
  * Google Apps Script — Canito Construction LLC Reviews Backend
+ * Funciona en CUALQUIER cuenta de Google desde una hoja en blanco.
  *
  * SETUP (2 minutos):
- * 1. Abre tu Google Sheet "Canito Construction - Reseñas Web".
+ * 1. Crea una hoja de cálculo nueva en blanco en Google Sheets (sheets.new) en la cuenta deseada.
  * 2. Menú: Extensiones -> Apps Script.
- * 3. Borra el código de ejemplo y pega TODO este archivo.
- * 4. (Opcional) Pon el correo del dueño en OWNER_EMAIL para recibir alertas de cada reseña nueva o queja privada (1-3★).
+ * 3. Borra el código de ejemplo, pega TODO este archivo y guarda (Ctrl + S).
+ * 4. Arriba en la barra, selecciona la función "setupSheet" y haz clic en "Ejecutar" (autoriza permisos).
+ *    Esto crea automáticamente las columnas, colores, anchos y el menú desplegable de Estado.
  * 5. Haz clic en: Implementar -> Nueva implementación -> Tipo: "Aplicación web".
  *    - Ejecutar como: "Yo"
  *    - Quién tiene acceso: "Cualquier persona"
@@ -13,8 +15,77 @@
  */
 
 const SHEET_NAME = "Reviews";
-const OWNER_EMAIL = "info@canitoconstruction.com"; // Cambia si deseas notificaciones a otro correo
+const OWNER_EMAIL = "info@canitoconstruction.com"; // Correo donde llegan alertas de reseñas y quejas privadas (1-3★)
 const SHARED_SECRET = ""; // Opcional: debe coincidir con REVIEWS_SHARED_SECRET en Vercel
+
+/**
+ * Ejecuta esta función UNA SOLA VEZ desde Apps Script para formatear tu hoja en blanco automáticamente.
+ */
+function setupSheet() {
+  const sheet = getOrCreateSheet();
+
+  // Encabezado negro y dorado con fila 1 fija
+  const headerRange = sheet.getRange("A1:K1");
+  headerRange
+    .setFontWeight("bold")
+    .setBackground("#0B0B0B")
+    .setFontColor("#D4AF37")
+    .setHorizontalAlignment("center")
+    .setWrap(true);
+  sheet.setFrozenRows(1);
+
+  // Anchos cómodos de columnas
+  sheet.setColumnWidth(1, 150); // ID
+  sheet.setColumnWidth(2, 170); // Fecha
+  sheet.setColumnWidth(3, 160); // Nombre
+  sheet.setColumnWidth(4, 140); // Ciudad
+  sheet.setColumnWidth(5, 180); // Servicio
+  sheet.setColumnWidth(6, 90);  // Estrellas
+  sheet.setColumnWidth(7, 380); // Comentario
+  sheet.setColumnWidth(8, 100); // Tipo
+  sheet.setColumnWidth(9, 120); // Estado
+  sheet.setColumnWidth(10, 180); // Contacto Privado
+  sheet.setColumnWidth(11, 80);  // Idioma
+
+  // Menú desplegable en la columna Estado (I2:I1000)
+  const rule = SpreadsheetApp.newDataValidation()
+    .requireValueInList(["pending", "approved", "rejected", "private"], true)
+    .setAllowInvalid(false)
+    .build();
+  sheet.getRange("I2:I1000").setDataValidation(rule);
+
+  // Colores automáticos según el estado (verde=approved, amarillo=pending, rojo=private/rejected)
+  const statusRange = sheet.getRange("I2:I1000");
+  const rules = [
+    SpreadsheetApp.newConditionalFormatRule()
+      .whenTextEqualTo("approved")
+      .setBackground("#DCFCE7")
+      .setFontColor("#166534")
+      .setRanges([statusRange])
+      .build(),
+    SpreadsheetApp.newConditionalFormatRule()
+      .whenTextEqualTo("pending")
+      .setBackground("#FEF9C3")
+      .setFontColor("#854D0E")
+      .setRanges([statusRange])
+      .build(),
+    SpreadsheetApp.newConditionalFormatRule()
+      .whenTextEqualTo("private")
+      .setBackground("#FEE2E2")
+      .setFontColor("#991B1B")
+      .setRanges([statusRange])
+      .build(),
+    SpreadsheetApp.newConditionalFormatRule()
+      .whenTextEqualTo("rejected")
+      .setBackground("#F3F4F6")
+      .setFontColor("#4B5563")
+      .setRanges([statusRange])
+      .build(),
+  ];
+  sheet.setConditionalFormatRules(rules);
+
+  Logger.log("Hoja 'Reviews' configurada con éxito.");
+}
 
 function getOrCreateSheet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -127,9 +198,7 @@ function doPost(e) {
           "Hoja: " + SpreadsheetApp.getActiveSpreadsheet().getUrl();
 
         MailApp.sendEmail(OWNER_EMAIL, subject, body);
-      } catch (mailErr) {
-        // Ignorar si MailApp no tiene permisos aún
-      }
+      } catch (mailErr) {}
     }
 
     return jsonResponse({ ok: true, gate: gate, status: status });

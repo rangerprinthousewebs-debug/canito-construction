@@ -183,7 +183,7 @@ export async function POST(request: NextRequest) {
       const res = await fetch(sheetsUrl, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
+          "Content-Type": "application/json; charset=utf-8",
           Accept: "application/json",
         },
         body: JSON.stringify(sheetPayload),
