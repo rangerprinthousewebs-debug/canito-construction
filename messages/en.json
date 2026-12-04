@@ -396,9 +396,11 @@
     "subtitle": "A showcase of luxury transformations in Central Texas."
   },
   "VideoShowcase": {
-    "badge": "Real Walkthroughs",
-    "title": "See Our Craft in Motion",
-    "subtitle": "Step inside recently completed Central Texas renovations—unfiltered video tours straight from our job sites.",
+    "badge": "Real Transformation",
+    "title": "Before & After in Motion",
+    "subtitle": "Start with the raw job site walkthrough before remodeling, then swipe through the finished luxury transformation across every room.",
+    "phaseBefore": "BEFORE",
+    "phaseAfter": "AFTER",
     "playLabel": "Play video",
     "pauseLabel": "Pause video",
     "muteLabel": "Mute audio",
@@ -407,6 +409,13 @@
     "closeLabel": "Close video",
     "prevLabel": "Previous video",
     "nextLabel": "Next video",
+    "videoBefore": {
+      "tag": "Before Remodel",
+      "title": "Initial Job Site & Full Prep Walkthrough",
+      "description": "Inside the home before renovation—bare subfloors, raw stairs, drywall prep, and full structural layout inspection.",
+      "location": "Central Texas",
+      "duration": "1:37"
+    },
     "video1": {
       "tag": "Interior & Flooring",
       "title": "Entryway, Home Office & Living Flow",

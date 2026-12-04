@@ -396,9 +396,11 @@
     "subtitle": "Muestra de transformaciones de lujo en el centro de Texas."
   },
   "VideoShowcase": {
-    "badge": "Recorridos Reales",
-    "title": "Nuestro Trabajo en Movimiento",
-    "subtitle": "Recorre nuestras remodelaciones recién entregadas en el centro de Texas: videos reales directo desde cada proyecto.",
+    "badge": "Transformación Real",
+    "title": "Antes y Después en Movimiento",
+    "subtitle": "Mira primero el recorrido de la casa antes de la obra y luego desliza para ver cómo quedó cada espacio terminado.",
+    "phaseBefore": "ANTES",
+    "phaseAfter": "DESPUÉS",
     "playLabel": "Reproducir video",
     "pauseLabel": "Pausar video",
     "muteLabel": "Silenciar audio",
@@ -407,6 +409,13 @@
     "closeLabel": "Cerrar video",
     "prevLabel": "Video anterior",
     "nextLabel": "Siguiente video",
+    "videoBefore": {
+      "tag": "Estado Inicial",
+      "title": "Recorrido Antes de la Remodelación",
+      "description": "Así recibimos la casa antes de transformar cada área: pisos en obra gris, escaleras sin acabado y preparación de muros.",
+      "location": "Centro de Texas",
+      "duration": "1:37"
+    },
     "video1": {
       "tag": "Interiores y Pisos",
       "title": "Entrada, Oficina y Sala Principal",

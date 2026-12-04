@@ -19,29 +19,42 @@ import {
 import { Section, Container } from "@/components/ui/Layouts";
 import { typography } from "@/design-system/tokens";
 
+const AUTOPLAY_INTERVAL_MS = 5000;
+
 interface VideoItem {
   id: string;
-  keyPrefix: "video1" | "video2" | "video3";
+  keyPrefix: "videoBefore" | "video1" | "video2" | "video3";
+  phase: "before" | "after";
   src: string;
   poster: string;
 }
 
 const VIDEO_ITEMS: VideoItem[] = [
   {
+    id: "before-remodel",
+    keyPrefix: "videoBefore",
+    phase: "before",
+    src: "/videos/project-video-before.mp4",
+    poster: "/videos/project-video-before-poster.jpg",
+  },
+  {
     id: "interior-flow",
     keyPrefix: "video1",
+    phase: "after",
     src: "/videos/project-video-1.mp4",
     poster: "/videos/project-video-1-poster.jpg",
   },
   {
     id: "master-bath-suite",
     keyPrefix: "video2",
+    phase: "after",
     src: "/videos/project-video-2.mp4",
     poster: "/videos/project-video-2-poster.jpg",
   },
   {
     id: "living-kitchen-deck",
     keyPrefix: "video3",
+    phase: "after",
     src: "/videos/project-video-3.mp4",
     poster: "/videos/project-video-3-poster.jpg",
   },
@@ -50,26 +63,28 @@ const VIDEO_ITEMS: VideoItem[] = [
 export default function VideoShowcase() {
   const t = useTranslations("VideoShowcase");
   const [emblaRef, emblaApi] = useEmblaCarousel({
-    loop: false,
+    loop: true,
     align: "start",
-    containScroll: "trimSnaps",
   });
 
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [mutedMap, setMutedMap] = useState<Record<string, boolean>>({
+    "before-remodel": true,
     "interior-flow": true,
     "master-bath-suite": true,
     "living-kitchen-deck": true,
   });
   const [modalVideo, setModalVideo] = useState<VideoItem | null>(null);
   const [mounted, setMounted] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
 
   useEffect(() => {
     setMounted(true);
   }, []);
-
-  const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
 
   const scrollPrev = useCallback(() => {
     emblaApi?.scrollPrev();
@@ -91,12 +106,33 @@ export default function VideoShowcase() {
     const onSelect = () => {
       setSelectedIndex(emblaApi.selectedScrollSnap());
     };
+    const onPointerDown = () => setIsDragging(true);
+    const onSettle = () => setIsDragging(false);
+
     emblaApi.on("select", onSelect);
+    emblaApi.on("pointerDown", onPointerDown);
+    emblaApi.on("settle", onSettle);
     onSelect();
+
     return () => {
       emblaApi.off("select", onSelect);
+      emblaApi.off("pointerDown", onPointerDown);
+      emblaApi.off("settle", onSettle);
     };
   }, [emblaApi]);
+
+  // Automatic horizontal carousel rotation every 5s (pauses while watching a video, hovering, dragging, or in modal)
+  useEffect(() => {
+    if (!emblaApi || playingId !== null || modalVideo !== null || isHovered || isDragging) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      emblaApi.scrollNext();
+    }, AUTOPLAY_INTERVAL_MS);
+
+    return () => window.clearInterval(timer);
+  }, [emblaApi, playingId, modalVideo, isHovered, isDragging]);
 
   // Pause all inline videos
   const pauseAllInline = useCallback((exceptId?: string) => {
@@ -229,7 +265,7 @@ export default function VideoShowcase() {
           </div>
         </div>
 
-        {/* Horizontal Carousel Viewport */}
+        {/* Horizontal Auto-Advancing Carousel Viewport */}
         <m.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -237,18 +273,25 @@ export default function VideoShowcase() {
           transition={{ duration: 0.9, delay: 0.15 }}
           className="overflow-hidden"
           ref={emblaRef}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
         >
           <div className="flex -ml-6">
             {VIDEO_ITEMS.map((item) => {
               const isPlaying = playingId === item.id;
               const isMuted = mutedMap[item.id] ?? true;
+              const isBefore = item.phase === "before";
 
               return (
                 <div
                   key={item.id}
                   className="flex-[0_0_85%] min-w-0 pl-6 sm:flex-[0_0_54%] lg:flex-[0_0_33.333%]"
                 >
-                  <div className="group relative rounded-3xl overflow-hidden border border-white/10 bg-[#121212] glass-card flex flex-col h-full">
+                  <div
+                    className={`group relative rounded-3xl overflow-hidden border bg-[#121212] glass-card flex flex-col h-full ${
+                      isBefore ? "border-amber-400/35" : "border-white/10"
+                    }`}
+                  >
                     {/* Vertical 9:16 Video Frame */}
                     <div
                       onClick={() => togglePlay(item.id)}
@@ -271,15 +314,26 @@ export default function VideoShowcase() {
                       />
 
                       {/* Subtle top/bottom vignette */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-transparent to-black/40 pointer-events-none" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-transparent to-black/50 pointer-events-none" />
 
-                      {/* Top Bar: Category Pill + Duration + Controls */}
+                      {/* Top Bar: BEFORE / AFTER Phase Pill + Duration + Controls */}
                       <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 z-20">
-                        <span className="px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-[#D4AF37]/30 text-[10px] font-bold uppercase tracking-widest text-[#D4AF37]">
-                          {t(`${item.keyPrefix}.tag`)}
-                        </span>
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <span
+                            className={`px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest shrink-0 ${
+                              isBefore
+                                ? "bg-amber-400 text-black shadow-[0_0_15px_rgba(251,191,36,0.4)]"
+                                : "bg-[#D4AF37] text-black shadow-[0_0_15px_rgba(212,175,55,0.35)]"
+                            }`}
+                          >
+                            {isBefore ? t("phaseBefore") : t("phaseAfter")}
+                          </span>
+                          <span className="hidden sm:inline-block px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-[10px] font-semibold uppercase tracking-wider text-white/90 truncate">
+                            {t(`${item.keyPrefix}.tag`)}
+                          </span>
+                        </div>
 
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-1.5 shrink-0">
                           <span className="px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/10 text-[10px] font-semibold text-white/80 tabular-nums">
                             {t(`${item.keyPrefix}.duration`)}
                           </span>
@@ -335,6 +389,13 @@ export default function VideoShowcase() {
                     {/* Caption Footer */}
                     <div className="p-6 flex flex-col justify-between flex-grow bg-[#0F0F0F]/90 border-t border-white/5 text-left">
                       <div>
+                        <span
+                          className={`inline-block sm:hidden text-[10px] font-bold uppercase tracking-widest mb-1.5 ${
+                            isBefore ? "text-amber-400" : "text-[#D4AF37]"
+                          }`}
+                        >
+                          {t(`${item.keyPrefix}.tag`)}
+                        </span>
                         <h3 className="text-base sm:text-lg font-bold text-white tracking-tight mb-2 group-hover:text-[#D4AF37] transition-colors duration-300">
                           {t(`${item.keyPrefix}.title`)}
                         </h3>
@@ -354,18 +415,20 @@ export default function VideoShowcase() {
           </div>
         </m.div>
 
-        {/* Mobile / Tablet Slide Indicators */}
-        <div className="flex items-center justify-center gap-2 mt-8 lg:hidden">
+        {/* Slide Indicators (All Screen Sizes for 4 Slides) */}
+        <div className="flex items-center justify-center gap-2.5 mt-8">
           {VIDEO_ITEMS.map((item, idx) => (
             <button
               key={item.id}
               type="button"
               onClick={() => scrollTo(idx)}
-              aria-label={`Slide ${idx + 1}`}
+              aria-label={`Slide ${idx + 1}: ${t(`${item.keyPrefix}.title`)}`}
               className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                 selectedIndex === idx
-                  ? "w-8 bg-[#D4AF37]"
-                  : "w-2 bg-white/20 hover:bg-white/40"
+                  ? item.phase === "before"
+                    ? "w-10 bg-amber-400"
+                    : "w-10 bg-[#D4AF37]"
+                  : "w-2.5 bg-white/20 hover:bg-white/40"
               }`}
             />
           ))}
@@ -414,10 +477,23 @@ export default function VideoShowcase() {
                   </div>
 
                   <div className="p-5 border-t border-white/10 text-left">
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#D4AF37]">
-                      {t(`${modalVideo.keyPrefix}.tag`)}
-                    </span>
-                    <h3 className="text-base font-bold text-white mt-1">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-widest ${
+                          modalVideo.phase === "before"
+                            ? "bg-amber-400 text-black"
+                            : "bg-[#D4AF37] text-black"
+                        }`}
+                      >
+                        {modalVideo.phase === "before"
+                          ? t("phaseBefore")
+                          : t("phaseAfter")}
+                      </span>
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-white/60">
+                        {t(`${modalVideo.keyPrefix}.tag`)}
+                      </span>
+                    </div>
+                    <h3 className="text-base font-bold text-white mt-1.5">
                       {t(`${modalVideo.keyPrefix}.title`)}
                     </h3>
                   </div>
