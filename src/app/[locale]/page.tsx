@@ -13,6 +13,7 @@ import Services from "@/sections/Services";
 const About = dynamic(() => import("@/sections/About"));
 const WhyChooseUs = dynamic(() => import("@/sections/WhyChooseUs"));
 const Showcase = dynamic(() => import("@/sections/Showcase"));
+const VideoShowcase = dynamic(() => import("@/sections/VideoShowcase"));
 const BeforeAfter = dynamic(() => import("@/sections/BeforeAfter"));
 const Testimonials = dynamic(() => import("@/sections/Testimonials"));
 const WorkProcess = dynamic(() => import("@/sections/WorkProcess"));
@@ -70,6 +71,7 @@ export default function LocalePage() {
         <About />
         <WhyChooseUs />
         <Showcase />
+        <VideoShowcase />
         <BeforeAfter />
         <Testimonials />
         <WorkProcess />

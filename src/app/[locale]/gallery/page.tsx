@@ -7,6 +7,7 @@ import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import Backgrounds from "@/components/ui/Backgrounds";
 import { typography } from "@/design-system/tokens";
 import GalleryContent from "@/components/portfolio/GalleryContent";
+import VideoShowcase from "@/sections/VideoShowcase";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -67,6 +68,9 @@ export default async function GalleryPage({ params }: PageProps) {
             <GalleryContent locale={locale} />
           </Container>
         </Section>
+
+        {/* Real Project Video Walkthroughs */}
+        <VideoShowcase />
       </main>
 
       <Footer />

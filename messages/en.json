@@ -395,6 +395,40 @@
     "title": "Selected Works",
     "subtitle": "A showcase of luxury transformations in Central Texas."
   },
+  "VideoShowcase": {
+    "badge": "Real Walkthroughs",
+    "title": "See Our Craft in Motion",
+    "subtitle": "Step inside recently completed Central Texas renovations—unfiltered video tours straight from our job sites.",
+    "playLabel": "Play video",
+    "pauseLabel": "Pause video",
+    "muteLabel": "Mute audio",
+    "unmuteLabel": "Unmute audio",
+    "expandLabel": "Watch fullscreen",
+    "closeLabel": "Close video",
+    "prevLabel": "Previous video",
+    "nextLabel": "Next video",
+    "video1": {
+      "tag": "Interior & Flooring",
+      "title": "Entryway, Home Office & Living Flow",
+      "description": "Wide-plank hardwood flooring, crisp architectural paint, and seamless hallway transitions.",
+      "location": "Central Texas",
+      "duration": "0:06"
+    },
+    "video2": {
+      "tag": "Master Bath & Suite",
+      "title": "Spa Bathroom & Primary Suite Remodel",
+      "description": "Sage vertical subway tile shower, brushed gold fixtures, freestanding soaking tub, and custom oak double vanity.",
+      "location": "Central Texas",
+      "duration": "0:17"
+    },
+    "video3": {
+      "tag": "Full Home & Deck",
+      "title": "Open Living, Sage Kitchen & Wood Deck",
+      "description": "Stone fireplace living room, custom sage cabinetry with matte dark countertops, and newly built cedar deck.",
+      "location": "Central Texas",
+      "duration": "0:25"
+    }
+  },
   "BeforeAfter": {
     "title": "Before / After Showcase",
     "subtitle": "Drag to compare our transformations.",
@@ -404,6 +438,12 @@
   "Testimonials": {
     "title": "What Our Clients Say",
     "subtitle": "What our clients say.",
+    "verifiedBadge": "Verified Client Reviews",
+    "basedOn": "Based on {count} verified reviews",
+    "leaveReviewCta": "Leave a Review",
+    "verifiedClient": "Verified Client",
+    "modalTitle": "Share Your Experience",
+    "modalSubtitle": "Your feedback helps Central Texas homeowners choose with confidence.",
     "client1": {
       "comment": "Canito Construction LLC converted our outdated kitchen into a modern luxury space. Their attention to detail was outstanding.",
       "name": "Sarah Jenkins",
@@ -419,6 +459,71 @@
       "name": "David Miller",
       "city": "San Marcos, TX"
     }
+  },
+  "ReviewPage": {
+    "badge": "Client Feedback",
+    "title": "How Did We Do?",
+    "subtitle": "Thank you for trusting Canito Construction LLC. Tap a star rating below to share your experience in under 30 seconds.",
+    "tapToRate": "Tap to rate your experience",
+    "stars": {
+      "1": "Needs Improvement",
+      "2": "Below Expectations",
+      "3": "Good, Could Be Better",
+      "4": "Great Experience!",
+      "5": "Outstanding Craftsmanship!"
+    },
+    "publicBanner": "We're thrilled you loved our work! Share your review below to help other Central Texas homeowners.",
+    "privateBannerTitle": "Direct Line to Our Owner",
+    "privateBannerDesc": "We stand behind our workmanship 100%. Tell us privately what fell short so our owner can reach out and make it right.",
+    "nameLabel": "Your Name",
+    "namePlaceholder": "e.g. Carlos Mendez",
+    "cityLabel": "City",
+    "cityPlaceholder": "e.g. Kyle, TX",
+    "serviceLabel": "Project / Service Completed",
+    "servicePlaceholder": "Select project type",
+    "contactLabel": "Phone or Email (Optional, for owner follow-up)",
+    "contactPlaceholder": "(512) 555-0199 or email@example.com",
+    "commentPublicLabel": "Your Review",
+    "commentPublicPlaceholder": "Tell us what stood out—craftsmanship, cleanliness, communication, timeline...",
+    "commentPrivateLabel": "How can we make this right?",
+    "commentPrivatePlaceholder": "Share any details about your project so our owner can follow up directly...",
+    "submitPublic": "Submit My Review",
+    "submitPrivate": "Send Private Feedback to Owner",
+    "submitting": "Sending...",
+    "successPublicTitle": "Thank You for Your Review!",
+    "successPublicPending": "Your review has been received and will appear on our website shortly once verified by our team.",
+    "successPublicApproved": "Your review is live! Thank you for supporting our local Texas team.",
+    "successPrivateTitle": "Message Sent Privately to Our Owner",
+    "successPrivateDesc": "Thank you for letting us know directly. Our team reviews every concern personally and will reach out promptly to make things right.",
+    "callDirectly": "Need immediate assistance? Call (512) 563-7287",
+    "backHome": "Back to Homepage",
+    "validation": {
+      "rating": "Please select a star rating.",
+      "name": "Please enter your name (at least 2 characters).",
+      "city": "Please enter your city.",
+      "service": "Please select the service completed.",
+      "comment": "Please write at least 10 characters.",
+      "genericError": "We couldn't submit right now. Please try again in a moment."
+    }
+  },
+  "ReviewKit": {
+    "badge": "Canito Team Tool",
+    "title": "Client Review QR & Share Kit",
+    "subtitle": "Send the direct link via WhatsApp/SMS or download the printable QR card to collect verified client reviews at project handover.",
+    "englishLink": "English Review Link",
+    "spanishLink": "Spanish Review Link",
+    "copyLink": "Copy Link",
+    "copied": "Copied!",
+    "downloadQr": "Download QR (PNG)",
+    "printCard": "Print Review Card",
+    "whatsappTitle": "Ready-to-Send Message (WhatsApp / SMS)",
+    "copyMessage": "Copy Message",
+    "openWhatsapp": "Open in WhatsApp",
+    "cardScan": "SCAN TO LEAVE A REVIEW",
+    "cardHeadline": "Loved Your New Space?",
+    "cardSub": "Scan with your phone camera to rate Canito Construction LLC in 20 seconds.",
+    "messageEn": "Hi! Thank you again for trusting Canito Construction LLC with your project. If you're happy with the results, we'd love a quick 20-second review here: {url} — Thank you!",
+    "messageEs": "¡Hola! Gracias nuevamente por confiar en Canito Construction LLC para tu proyecto. Si quedaste feliz con el resultado, nos ayudarías muchísimo dejando una reseña rápida (20 segundos) aquí: {url} — ¡Mil gracias!"
   },
   "Process": {
     "title": "Our Work Process",

@@ -395,6 +395,40 @@
     "title": "Obras Seleccionadas",
     "subtitle": "Muestra de transformaciones de lujo en el centro de Texas."
   },
+  "VideoShowcase": {
+    "badge": "Recorridos Reales",
+    "title": "Nuestro Trabajo en Movimiento",
+    "subtitle": "Recorre nuestras remodelaciones recién entregadas en el centro de Texas: videos reales directo desde cada proyecto.",
+    "playLabel": "Reproducir video",
+    "pauseLabel": "Pausar video",
+    "muteLabel": "Silenciar audio",
+    "unmuteLabel": "Activar audio",
+    "expandLabel": "Ver en pantalla completa",
+    "closeLabel": "Cerrar video",
+    "prevLabel": "Video anterior",
+    "nextLabel": "Siguiente video",
+    "video1": {
+      "tag": "Interiores y Pisos",
+      "title": "Entrada, Oficina y Sala Principal",
+      "description": "Pisos de madera natural, pintura arquitectónica impecable y transiciones limpias en áreas sociales.",
+      "location": "Centro de Texas",
+      "duration": "0:06"
+    },
+    "video2": {
+      "tag": "Baño Principal y Suite",
+      "title": "Remodelación de Baño Spa y Recámara",
+      "description": "Ducha en cerámica vertical verde salvia, grifería dorada cepillada, tina independiente y mueble doble de roble.",
+      "location": "Centro de Texas",
+      "duration": "0:17"
+    },
+    "video3": {
+      "tag": "Casa Completa y Deck",
+      "title": "Sala Abierta, Cocina y Terraza de Madera",
+      "description": "Sala con chimenea de piedra, cocina con gabinetes verde salvia, cubiertas oscuras y terraza exterior nueva.",
+      "location": "Centro de Texas",
+      "duration": "0:25"
+    }
+  },
   "BeforeAfter": {
     "title": "Antes y Después",
     "subtitle": "Desliza para comparar nuestras transformaciones.",
@@ -404,6 +438,12 @@
   "Testimonials": {
     "title": "Opiniones de Clientes",
     "subtitle": "Lo que dicen nuestros clientes.",
+    "verifiedBadge": "Reseñas Verificadas",
+    "basedOn": "Basado en {count} reseñas verificadas",
+    "leaveReviewCta": "Dejar una Reseña",
+    "verifiedClient": "Cliente Verificado",
+    "modalTitle": "Comparte tu Experiencia",
+    "modalSubtitle": "Tu opinión ayuda a otras familias del centro de Texas a elegir con confianza.",
     "client1": {
       "comment": "Canito Construction LLC convirtió nuestra cocina anticuada en un espacio moderno y de lujo. Su atención al detalle fue excepcional.",
       "name": "Sarah Jenkins",
@@ -419,6 +459,71 @@
       "name": "David Miller",
       "city": "San Marcos, TX"
     }
+  },
+  "ReviewPage": {
+    "badge": "Opinión de Clientes",
+    "title": "¿Cómo Fue Tu Experiencia?",
+    "subtitle": "Gracias por confiar en Canito Construction LLC. Toca las estrellas para compartir tu experiencia en menos de 30 segundos.",
+    "tapToRate": "Toca para calificar tu experiencia",
+    "stars": {
+      "1": "Necesita Mejorar",
+      "2": "Debajo de lo Esperado",
+      "3": "Bueno, Puede Mejorar",
+      "4": "¡Excelente Experiencia!",
+      "5": "¡Trabajo Impecable!"
+    },
+    "publicBanner": "¡Nos alegra muchísimo que te haya encantado! Comparte tu reseña para ayudar a otros clientes en Texas.",
+    "privateBannerTitle": "Línea Directa con el Dueño",
+    "privateBannerDesc": "Respaldamos nuestra mano de obra al 100%. Cuéntanos en privado qué falló para que el dueño te contacte directamente y lo resuelva.",
+    "nameLabel": "Tu Nombre",
+    "namePlaceholder": "Ej. Carlos Méndez",
+    "cityLabel": "Ciudad",
+    "cityPlaceholder": "Ej. Kyle, TX",
+    "serviceLabel": "Proyecto / Servicio Realizado",
+    "servicePlaceholder": "Selecciona el tipo de trabajo",
+    "contactLabel": "Teléfono o Correo (Opcional, para contactarte)",
+    "contactPlaceholder": "(512) 555-0199 o correo@ejemplo.com",
+    "commentPublicLabel": "Tu Reseña",
+    "commentPublicPlaceholder": "Cuéntanos qué destacas: acabados, limpieza, puntualidad, comunicación...",
+    "commentPrivateLabel": "¿Cómo podemos solucionarlo?",
+    "commentPrivatePlaceholder": "Compártenos los detalles de tu proyecto para darle seguimiento personal inmediato...",
+    "submitPublic": "Enviar Mi Reseña",
+    "submitPrivate": "Enviar Mensaje Privado al Dueño",
+    "submitting": "Enviando...",
+    "successPublicTitle": "¡Gracias por Tu Reseña!",
+    "successPublicPending": "Recibimos tu reseña y se publicará en nuestra página en cuanto nuestro equipo la verifique.",
+    "successPublicApproved": "¡Tu reseña ya está publicada! Gracias por apoyar a nuestro equipo local en Texas.",
+    "successPrivateTitle": "Mensaje Enviado en Privado al Dueño",
+    "successPrivateDesc": "Gracias por avisarnos directamente. Nuestro equipo revisa cada comentario de forma personal y se pondrá en contacto contigo muy pronto.",
+    "callDirectly": "¿Necesitas atención inmediata? Llama al (512) 563-7287",
+    "backHome": "Volver al Inicio",
+    "validation": {
+      "rating": "Por favor selecciona una calificación en estrellas.",
+      "name": "Ingresa tu nombre (mínimo 2 caracteres).",
+      "city": "Ingresa tu ciudad.",
+      "service": "Selecciona el servicio realizado.",
+      "comment": "Escribe al menos 10 caracteres.",
+      "genericError": "No pudimos enviar tu mensaje en este momento. Intenta de nuevo."
+    }
+  },
+  "ReviewKit": {
+    "badge": "Herramienta para el Equipo Canito",
+    "title": "Kit QR y Enlace para Pedir Reseñas",
+    "subtitle": "Envía el enlace directo por WhatsApp/SMS o descarga la tarjeta QR imprimible para pedir reseñas al entregar cada remodelación.",
+    "englishLink": "Enlace de Reseña en Inglés",
+    "spanishLink": "Enlace de Reseña en Español",
+    "copyLink": "Copiar Enlace",
+    "copied": "¡Copiado!",
+    "downloadQr": "Descargar QR (PNG)",
+    "printCard": "Imprimir Tarjeta QR",
+    "whatsappTitle": "Mensaje Listo para Enviar (WhatsApp / SMS)",
+    "copyMessage": "Copiar Mensaje",
+    "openWhatsapp": "Abrir en WhatsApp",
+    "cardScan": "ESCANEA PARA DEJAR TU RESEÑA",
+    "cardHeadline": "¿Te Encantó Tu Nuevo Espacio?",
+    "cardSub": "Escanea con la cámara de tu celular y califica a Canito Construction LLC en 20 segundos.",
+    "messageEn": "Hi! Thank you again for trusting Canito Construction LLC with your project. If you're happy with the results, we'd love a quick 20-second review here: {url} — Thank you!",
+    "messageEs": "¡Hola! Gracias nuevamente por confiar en Canito Construction LLC para tu proyecto. Si quedaste feliz con el resultado, nos ayudarías muchísimo dejando una reseña rápida (20 segundos) aquí: {url} — ¡Mil gracias!"
   },
   "Process": {
     "title": "Nuestro Proceso de Trabajo",
