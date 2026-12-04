@@ -64,7 +64,7 @@ export default function LocalePage() {
   return (
     <SmoothScroll>
       <Navbar />
-      <main className="flex-grow">
+      <main className="flex-grow overflow-x-clip">
         <Hero />
         <TrustBar />
         <Services />

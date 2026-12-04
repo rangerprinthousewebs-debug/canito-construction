@@ -192,7 +192,7 @@ export default function ReviewForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 text-left" noValidate>
+    <form onSubmit={handleSubmit} className={compact ? "space-y-4 text-left" : "space-y-6 text-left"} noValidate>
       {/* Hidden Honeypot Anti-Spam Input */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="review-website-field">Website</label>
@@ -207,15 +207,15 @@ export default function ReviewForm({
       </div>
 
       {/* Step 1: Interactive 5-Star Selector */}
-      <div className="text-center pb-2">
-        <p className="text-xs uppercase tracking-widest text-[#9B9B9B] font-semibold mb-4">
+      <div className="text-center pb-1">
+        <p className="text-xs uppercase tracking-widest text-[#9B9B9B] font-semibold mb-3">
           {t("tapToRate")}
         </p>
 
         <div
           role="radiogroup"
           aria-label={t("tapToRate")}
-          className="inline-flex items-center justify-center gap-2 sm:gap-3"
+          className="inline-flex items-center justify-center gap-1.5 sm:gap-3"
           onMouseLeave={() => setHoverRating(0)}
         >
           {[1, 2, 3, 4, 5].map((starValue) => {
@@ -232,10 +232,10 @@ export default function ReviewForm({
                   setRating(starValue);
                   setErrors((prev) => ({ ...prev, rating: "" }));
                 }}
-                className="p-1.5 rounded-xl transition-transform duration-200 hover:scale-115 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] cursor-pointer"
+                className="p-1.5 rounded-xl transition-transform duration-200 hover:scale-110 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] cursor-pointer"
               >
                 <Star
-                  className={`w-9 h-9 sm:w-11 sm:h-11 transition-all duration-200 ${
+                  className={`w-8 h-8 sm:w-11 sm:h-11 transition-all duration-200 ${
                     filled
                       ? "fill-[#D4AF37] text-[#D4AF37] drop-shadow-[0_0_12px_rgba(212,175,55,0.55)]"
                       : "fill-transparent text-white/25 hover:text-white/50"
@@ -313,7 +313,7 @@ export default function ReviewForm({
                     if (errors.name) setErrors((p) => ({ ...p, name: "" }));
                   }}
                   placeholder={t("namePlaceholder")}
-                  className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 focus:border-[#D4AF37]/60 focus:outline-none text-sm text-white placeholder:text-white/30 transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 focus:border-[#D4AF37]/60 focus:outline-none text-base sm:text-sm text-white placeholder:text-white/30 transition-colors"
                 />
                 {errors.name && (
                   <p className="text-xs text-red-400 mt-1">{errors.name}</p>
@@ -330,7 +330,7 @@ export default function ReviewForm({
                     setService(e.target.value);
                     if (errors.service) setErrors((p) => ({ ...p, service: "" }));
                   }}
-                  className="w-full px-4 py-3 rounded-xl bg-[#141414] border border-white/10 focus:border-[#D4AF37]/60 focus:outline-none text-sm text-white transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-[#141414] border border-white/10 focus:border-[#D4AF37]/60 focus:outline-none text-base sm:text-sm text-white transition-colors"
                 >
                   <option value="">{t("servicePlaceholder")}</option>
                   {SERVICE_KEYS.map((key) => (
@@ -377,7 +377,7 @@ export default function ReviewForm({
                   if (errors.city) setErrors((p) => ({ ...p, city: "" }));
                 }}
                 placeholder={t("cityPlaceholder")}
-                className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 focus:border-[#D4AF37]/60 focus:outline-none text-sm text-white placeholder:text-white/30 transition-colors"
+                className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 focus:border-[#D4AF37]/60 focus:outline-none text-base sm:text-sm text-white placeholder:text-white/30 transition-colors"
               />
               {errors.city && (
                 <p className="text-xs text-red-400 mt-1">{errors.city}</p>
@@ -395,7 +395,7 @@ export default function ReviewForm({
                   value={contact}
                   onChange={(e) => setContact(e.target.value)}
                   placeholder={t("contactPlaceholder")}
-                  className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-amber-500/25 focus:border-amber-400 focus:outline-none text-sm text-white placeholder:text-white/30 transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-amber-500/25 focus:border-amber-400 focus:outline-none text-base sm:text-sm text-white placeholder:text-white/30 transition-colors"
                 />
               </div>
             )}
@@ -420,7 +420,7 @@ export default function ReviewForm({
                     ? t("commentPrivatePlaceholder")
                     : t("commentPublicPlaceholder")
                 }
-                className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 focus:border-[#D4AF37]/60 focus:outline-none text-sm text-white placeholder:text-white/30 transition-colors resize-none"
+                className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 focus:border-[#D4AF37]/60 focus:outline-none text-base sm:text-sm text-white placeholder:text-white/30 transition-colors resize-none"
               />
               {errors.comment && (
                 <p className="text-xs text-red-400 mt-1">{errors.comment}</p>

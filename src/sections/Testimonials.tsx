@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
 import { m, AnimatePresence } from "framer-motion";
 import { Star, PenLine, X, BadgeCheck, ChevronLeft, ChevronRight } from "lucide-react";
@@ -18,6 +19,11 @@ export default function Testimonials() {
 
   const [reviews, setReviews] = useState<ClientReview[]>(() => getSeedReviews(locale));
   const [modalOpen, setModalOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: false,
@@ -71,14 +77,19 @@ export default function Testimonials() {
     };
   }, [locale]);
 
-  // Close modal with Escape
+  // Lock body scroll & close modal with Escape
   useEffect(() => {
     if (!modalOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setModalOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [modalOpen]);
 
   const stats = calculateReviewStats(reviews);
@@ -264,50 +275,64 @@ export default function Testimonials() {
         </div>
       </Container>
 
-      {/* Review Submission Modal */}
-      <AnimatePresence>
-        {modalOpen && (
-          <m.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setModalOpen(false)}
-            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto"
-          >
-            <m.div
-              initial={{ opacity: 0, scale: 0.95, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 12 }}
-              transition={{ duration: 0.25 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl border border-white/15 bg-[#101010] p-6 sm:p-8 shadow-2xl"
-            >
-              <button
-                type="button"
+      {/* Review Submission Modal (Portaled to body so Navbar / MobileStickyCTA can never overlap it) */}
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {modalOpen && (
+              <m.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 onClick={() => setModalOpen(false)}
-                aria-label="Close"
-                className="absolute top-5 right-5 p-2 rounded-full bg-white/[0.04] border border-white/10 text-white/70 hover:text-[#D4AF37] hover:border-[#D4AF37]/50 transition-colors cursor-pointer"
+                data-lenis-prevent
+                className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-xl flex items-end sm:items-center justify-center p-0 sm:p-4"
               >
-                <X className="w-4 h-4" />
-              </button>
+                <m.div
+                  initial={{ opacity: 0, y: 24, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 24, scale: 0.98 }}
+                  transition={{ duration: 0.25 }}
+                  onClick={(e) => e.stopPropagation()}
+                  data-lenis-prevent
+                  className="relative w-full sm:max-w-xl max-h-[92dvh] sm:max-h-[88dvh] flex flex-col rounded-t-3xl sm:rounded-3xl border border-white/15 bg-[#101010] shadow-2xl overflow-hidden"
+                >
+                  {/* Sticky Header with always-accessible Close button */}
+                  <div className="shrink-0 flex items-start justify-between gap-4 px-5 sm:px-8 pt-5 pb-4 border-b border-white/10 bg-[#101010]">
+                    <div className="text-left">
+                      <h3 className="text-lg sm:text-2xl font-extrabold text-white tracking-tight">
+                        {t("modalTitle")}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#9B9B9B] mt-1">
+                        {t("modalSubtitle")}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setModalOpen(false)}
+                      aria-label="Close"
+                      className="shrink-0 p-2 rounded-full bg-white/[0.06] border border-white/15 text-white/80 hover:text-[#D4AF37] hover:border-[#D4AF37]/50 transition-colors cursor-pointer"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
+                  </div>
 
-              <div className="text-center mb-6 pr-6">
-                <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-                  {t("modalTitle")}
-                </h3>
-                <p className="text-xs sm:text-sm text-[#9B9B9B] mt-1.5">
-                  {t("modalSubtitle")}
-                </p>
-              </div>
-
-              <ReviewForm
-                compact
-                onReviewSubmitted={handleReviewSubmitted}
-              />
-            </m.div>
-          </m.div>
+                  {/* Scrollable Form Body */}
+                  <div
+                    data-lenis-prevent
+                    className="overflow-y-auto overscroll-contain px-5 sm:px-8 pt-5 pb-[max(2rem,env(safe-area-inset-bottom))]"
+                  >
+                    <ReviewForm
+                      compact
+                      onReviewSubmitted={handleReviewSubmitted}
+                    />
+                  </div>
+                </m.div>
+              </m.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </Section>
   );
 }

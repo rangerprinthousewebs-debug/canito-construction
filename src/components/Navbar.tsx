@@ -53,10 +53,10 @@ export default function Navbar() {
   }, [isOpen]);
 
   const navLinks = [
-    { name: t("services"), href: "#services" },
-    { name: t("about"), href: "#about" },
-    { name: t("projects"), href: "#projects" },
-    { name: t("contact"), href: "#contact" },
+    { name: t("services"), href: "/#services" },
+    { name: t("about"), href: "/#about" },
+    { name: t("projects"), href: "/#projects" },
+    { name: t("contact"), href: "/#contact" },
   ];
 
   const toggleLanguage = () => {
@@ -80,17 +80,20 @@ export default function Navbar() {
     >
       <div className={`${containerWidth} flex items-center justify-between`}>
         {/* Logo */}
-        <Link href="/" className="flex items-center space-x-3 group" aria-label="Canito Construction LLC Home">
+        <Link href="/" className="flex items-center gap-2 sm:gap-3 group min-w-0 shrink" aria-label="Canito Construction LLC Home">
           <Image
             src="/logo-small.png"
             alt="Canito Construction LLC Logo"
             width={48}
             height={48}
-            className="w-10 h-10 md:w-12 md:h-12 object-contain rounded-md transition-transform duration-300 group-hover:scale-105"
+            className="w-9 h-9 sm:w-10 sm:h-10 lg:w-12 lg:h-12 object-contain rounded-md shrink-0 transition-transform duration-300 group-hover:scale-105"
             priority
           />
-          <span className="font-extrabold text-xl md:text-2xl tracking-tight text-white flex items-center transition-colors group-hover:text-white/90">
-            CANITO<span className="text-[#D4AF37] ml-1.5">CONSTRUCTION LLC</span>
+          <span className="font-extrabold text-xs min-[390px]:text-sm sm:text-base lg:text-xl xl:text-2xl tracking-tight text-white flex items-center whitespace-nowrap transition-colors group-hover:text-white/90">
+            CANITO
+            <span className="text-[#D4AF37] ml-1 sm:ml-1.5">
+              CONSTRUCTION<span className="hidden sm:inline"> LLC</span>
+            </span>
           </span>
         </Link>
 
@@ -145,7 +148,7 @@ export default function Navbar() {
         </div>
 
         {/* Mobile Toggle & Language */}
-        <div className="md:hidden flex items-center space-x-4">
+        <div className="md:hidden flex items-center gap-2 sm:gap-3 shrink-0">
           <Link
             href={pathname}
             locale={toggleLanguage()}

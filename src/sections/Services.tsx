@@ -79,7 +79,7 @@ export default function Services() {
   });
 
   return (
-    <Section id="services" className="scroll-mt-20 py-32 relative">
+    <Section id="services" className="scroll-mt-20 py-32 relative overflow-hidden">
       {/* Background glowing light for Services */}
       <div className="absolute top-[20%] right-[-10%] w-[400px] h-[400px] rounded-full bg-[#D4AF37]/2 blur-[120px] pointer-events-none" />
 

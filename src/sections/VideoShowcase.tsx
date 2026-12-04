@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import { m, AnimatePresence } from "framer-motion";
 import useEmblaCarousel from "embla-carousel-react";
@@ -62,6 +63,11 @@ export default function VideoShowcase() {
     "living-kitchen-deck": true,
   });
   const [modalVideo, setModalVideo] = useState<VideoItem | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
 
@@ -146,14 +152,19 @@ export default function VideoShowcase() {
     setModalVideo(null);
   }, []);
 
-  // Close modal with Escape key
+  // Lock body scroll & close modal with Escape key
   useEffect(() => {
     if (!modalVideo) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeModal();
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [modalVideo, closeModal]);
 
   return (
@@ -362,55 +373,60 @@ export default function VideoShowcase() {
       </Container>
 
       {/* Fullscreen Video Lightbox Modal */}
-      <AnimatePresence>
-        {modalVideo && (
-          <m.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={closeModal}
-            className="fixed inset-0 z-50 bg-black/90 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6"
-          >
-            <m.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.25 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md rounded-3xl overflow-hidden border border-white/15 bg-[#0B0B0B] shadow-2xl"
-            >
-              <button
-                type="button"
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {modalVideo && (
+              <m.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 onClick={closeModal}
-                aria-label={t("closeLabel")}
-                className="absolute top-4 right-4 z-30 p-2.5 rounded-full bg-black/70 border border-white/20 text-white hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors cursor-pointer"
+                data-lenis-prevent
+                className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6"
               >
-                <X className="w-5 h-5" />
-              </button>
+                <m.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.25 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative w-full max-w-md max-h-[92dvh] flex flex-col rounded-3xl overflow-hidden border border-white/15 bg-[#0B0B0B] shadow-2xl"
+                >
+                  <button
+                    type="button"
+                    onClick={closeModal}
+                    aria-label={t("closeLabel")}
+                    className="absolute top-4 right-4 z-30 p-2.5 rounded-full bg-black/75 border border-white/20 text-white hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors cursor-pointer"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
 
-              <div className="aspect-[9/16] max-h-[78vh] w-full bg-black flex items-center justify-center">
-                <video
-                  src={modalVideo.src}
-                  poster={modalVideo.poster}
-                  controls
-                  autoPlay
-                  playsInline
-                  className="w-full h-full object-contain"
-                />
-              </div>
+                  <div className="aspect-[9/16] max-h-[75dvh] w-full bg-black flex items-center justify-center">
+                    <video
+                      src={modalVideo.src}
+                      poster={modalVideo.poster}
+                      controls
+                      autoPlay
+                      playsInline
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
 
-              <div className="p-5 border-t border-white/10 text-left">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-[#D4AF37]">
-                  {t(`${modalVideo.keyPrefix}.tag`)}
-                </span>
-                <h3 className="text-base font-bold text-white mt-1">
-                  {t(`${modalVideo.keyPrefix}.title`)}
-                </h3>
-              </div>
-            </m.div>
-          </m.div>
+                  <div className="p-5 border-t border-white/10 text-left">
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#D4AF37]">
+                      {t(`${modalVideo.keyPrefix}.tag`)}
+                    </span>
+                    <h3 className="text-base font-bold text-white mt-1">
+                      {t(`${modalVideo.keyPrefix}.title`)}
+                    </h3>
+                  </div>
+                </m.div>
+              </m.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </Section>
   );
 }
